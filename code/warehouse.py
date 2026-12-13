@@ -91,7 +91,7 @@ def render(output: Path, demo, *, video: bool):
 
     original, traveled, reroute, _, trip = demo
     output.mkdir(parents=True, exist_ok=True)
-    background, shelf, teal, rust = "#f9f7ef", "#283a3a", "#006b59", "#ac4233"
+    background, shelf, route_blue, rust = "#f7fbff", "#254565", "#1456a0", "#ac4233"
     figure, axis = plt.subplots(figsize=(10.3, 7.1), layout="constrained")
     figure.set_facecolor(background)
 
@@ -101,17 +101,17 @@ def render(output: Path, demo, *, video: bool):
         axis.set(xlim=(-0.5, COLUMNS - 0.5), ylim=(-0.5, ROWS - 0.5), aspect="equal")
         axis.set_xticks(range(COLUMNS))
         axis.set_yticks(range(ROWS))
-        axis.tick_params(axis="both", length=0, colors="#51615a", labelsize=10)
+        axis.tick_params(axis="both", length=0, colors="#425b76", labelsize=10)
         axis.set_xticks([x - 0.5 for x in range(COLUMNS + 1)], minor=True)
         axis.set_yticks([y - 0.5 for y in range(ROWS + 1)], minor=True)
         axis.tick_params(which="minor", length=0)
-        axis.grid(which="minor", color="#dfded3", linewidth=0.7)
+        axis.grid(which="minor", color="#d3e1f0", linewidth=0.7)
         axis.set_axisbelow(True)
         for spine in axis.spines.values():
-            spine.set_color("#c9cabe")
-        axis.set_title(title, loc="left", color="#182d29", fontsize=17, pad=16, weight="bold")
+            spine.set_color("#b6cde4")
+        axis.set_title(title, loc="left", color="#102a43", fontsize=17, pad=16, weight="bold")
         for x, y in expanded:
-            axis.add_patch(Rectangle((x - 0.48, y - 0.48), 0.96, 0.96, facecolor="#d9e8dc", linewidth=0))
+            axis.add_patch(Rectangle((x - 0.48, y - 0.48), 0.96, 0.96, facecolor="#dcecff", linewidth=0))
         for x, y in SHELVES:
             axis.add_patch(Rectangle((x - 0.46, y - 0.46), 0.92, 0.92, facecolor=shelf, linewidth=0))
         if closed:
@@ -119,13 +119,13 @@ def render(output: Path, demo, *, video: bool):
             axis.add_patch(Rectangle((x - 0.45, y - 0.45), 0.90, 0.90, facecolor="#f2c1b3", linewidth=0))
             axis.scatter(x, y, marker="x", s=100, color=rust, linewidths=2.6, zorder=5)
         if route:
-            axis.plot(*zip(*route), color=teal, linewidth=3, solid_capstyle="round", zorder=3)
+            axis.plot(*zip(*route), color=route_blue, linewidth=3, solid_capstyle="round", zorder=3)
         if before:
-            axis.plot(*zip(*before), color="#417982", linewidth=3, linestyle="--", zorder=4)
-        axis.scatter(*START, color="#417982", s=120, zorder=5)
+            axis.plot(*zip(*before), color="#567da8", linewidth=3, linestyle="--", zorder=4)
+        axis.scatter(*START, color="#567da8", s=120, zorder=5)
         axis.scatter(*GOAL, marker="D", color=rust, s=100, zorder=5)
         if robot is not None:
-            axis.scatter(*robot, s=170, color="#f1c75b", edgecolors="#182d29", linewidths=1.8, zorder=6)
+            axis.scatter(*robot, s=170, color="#f1c75b", edgecolors="#102a43", linewidths=1.8, zorder=6)
 
     def save(name):
         figure.savefig(output / name, dpi=145, facecolor=background)

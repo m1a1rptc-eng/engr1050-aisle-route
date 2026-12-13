@@ -1,11 +1,11 @@
 :root {
   color-scheme: light;
-  --page: #f9f7ef;
-  --ink: #182d29;
-  --muted: #485953;
-  --accent: #006b59;
-  --line: #d5d7c8;
-  --pane: #eeefe4;
+  --page: #ffffff;
+  --ink: #102a43;
+  --muted: #425b76;
+  --accent: #1456a0;
+  --line: #d3e1f0;
+  --pane: #eef5fd;
   --site-font: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Segoe UI", system-ui, sans-serif;
 }
 
@@ -48,7 +48,6 @@ figcaption { font-size: 0.83rem; margin-top: 0.55rem; color: var(--muted); }
 .code-explanation p { max-width: 68ch; }
 .code-explanation code { font-family: var(--site-font); }
 .code-explanation pre { max-width: 58rem; overflow-x: auto; background: var(--pane); border: 1px solid var(--line); border-radius: 0.28rem; padding: 0.85rem 1rem; }
-.code-explanation .full-code { max-height: 34rem; overflow: auto; }
 .code-explanation pre:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .demo-video, .demo-results { max-width: 58rem; }
 .demo-results { padding-block: 2.6rem 2rem; }
