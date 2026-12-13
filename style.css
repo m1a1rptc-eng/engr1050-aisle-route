@@ -48,6 +48,7 @@ figcaption { font-size: 0.83rem; margin-top: 0.55rem; color: var(--muted); }
 .code-explanation p { max-width: 68ch; }
 .code-explanation code { font-family: var(--site-font); }
 .code-explanation pre { max-width: 58rem; overflow-x: auto; background: var(--pane); border: 1px solid var(--line); border-radius: 0.28rem; padding: 0.85rem 1rem; }
+.code-explanation .full-code { max-height: 34rem; overflow: auto; }
 .code-explanation pre:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .demo-video, .demo-results { max-width: 58rem; }
 .demo-results { padding-block: 2.6rem 2rem; }
