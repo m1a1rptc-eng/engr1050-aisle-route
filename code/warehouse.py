@@ -91,7 +91,7 @@ def render(output: Path, demo, *, video: bool):
 
     original, traveled, reroute, _, trip = demo
     output.mkdir(parents=True, exist_ok=True)
-    background, shelf, route_blue, rust = "#f7fbff", "#254565", "#1456a0", "#ac4233"
+    background, shelf, route_blue, navy = "#f7fbff", "#254565", "#1456a0", "#102a43"
     figure, axis = plt.subplots(figsize=(10.3, 7.1), layout="constrained")
     figure.set_facecolor(background)
 
@@ -109,23 +109,23 @@ def render(output: Path, demo, *, video: bool):
         axis.set_axisbelow(True)
         for spine in axis.spines.values():
             spine.set_color("#b6cde4")
-        axis.set_title(title, loc="left", color="#102a43", fontsize=17, pad=16, weight="bold")
+        axis.set_title(title, loc="left", color=navy, fontsize=17, pad=16, weight="bold")
         for x, y in expanded:
             axis.add_patch(Rectangle((x - 0.48, y - 0.48), 0.96, 0.96, facecolor="#dcecff", linewidth=0))
         for x, y in SHELVES:
             axis.add_patch(Rectangle((x - 0.46, y - 0.46), 0.92, 0.92, facecolor=shelf, linewidth=0))
         if closed:
             x, y = CLOSURE
-            axis.add_patch(Rectangle((x - 0.45, y - 0.45), 0.90, 0.90, facecolor="#f2c1b3", linewidth=0))
-            axis.scatter(x, y, marker="x", s=100, color=rust, linewidths=2.6, zorder=5)
+            axis.add_patch(Rectangle((x - 0.45, y - 0.45), 0.90, 0.90, facecolor="#bcd9fa", linewidth=0))
+            axis.scatter(x, y, marker="x", s=100, color=navy, linewidths=2.6, zorder=5)
         if route:
             axis.plot(*zip(*route), color=route_blue, linewidth=3, solid_capstyle="round", zorder=3)
         if before:
             axis.plot(*zip(*before), color="#567da8", linewidth=3, linestyle="--", zorder=4)
         axis.scatter(*START, color="#567da8", s=120, zorder=5)
-        axis.scatter(*GOAL, marker="D", color=rust, s=100, zorder=5)
+        axis.scatter(*GOAL, marker="D", color=route_blue, s=100, zorder=5)
         if robot is not None:
-            axis.scatter(*robot, s=170, color="#f1c75b", edgecolors="#102a43", linewidths=1.8, zorder=6)
+            axis.scatter(*robot, s=170, facecolors="#ffffff", edgecolors=navy, linewidths=2.2, zorder=6)
 
     def save(name):
         figure.savefig(output / name, dpi=145, facecolor=background)
