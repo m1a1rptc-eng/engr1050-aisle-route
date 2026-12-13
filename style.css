@@ -43,6 +43,12 @@ figcaption { font-size: 0.83rem; margin-top: 0.55rem; color: var(--muted); }
 
 .page-intro { padding-block: clamp(2.75rem, 7vw, 5rem) 2.2rem; }
 .component { border-top: 1px solid var(--line); display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(1.7rem, 5vw, 4rem); align-items: start; padding-block: 2.25rem; }
+.code-explanation { border-top: 1px solid var(--line); padding-block: 2.25rem; }
+.code-explanation h3 { margin: 1.65rem 0 0.5rem; }
+.code-explanation p { max-width: 68ch; }
+.code-explanation code { font-family: var(--site-font); }
+.code-explanation pre { max-width: 58rem; overflow-x: auto; background: var(--pane); border: 1px solid var(--line); border-radius: 0.28rem; padding: 0.85rem 1rem; }
+.code-explanation pre:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .demo-video, .demo-results { max-width: 58rem; }
 .demo-results { padding-block: 2.6rem 2rem; }
 .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; padding: 1px; background: var(--line); margin: 1.3rem 0; }

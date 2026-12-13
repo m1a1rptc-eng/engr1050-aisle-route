@@ -58,6 +58,27 @@
         <figcaption>The dashed blue line is the distance already traveled. The yellow marker shows where replanning starts.</figcaption>
       </figure>
     </article>
+    <section class="code-explanation" id="routing-code" aria-labelledby="routing-code-title">
+      <h2 id="routing-code-title">How the code filters moves</h2>
+      <h3>Keep only legal neighbors</h3>
+      <p><code>neighbors()</code> checks the four adjacent cells. A cell passes if its column and row are inside the grid and it is absent from <code>blocked</code>. That set holds the shelves and, after the scripted closure, the newly closed aisle cell.</p>
+      <pre tabindex="0" aria-label="Python code for filtering legal neighbors"><code>def neighbors(cell: Cell, blocked: frozenset[Cell]):
+    x, y = cell
+    for nx, ny in ((x + 1, y), (x, y + 1), (x - 1, y), (x, y - 1)):
+        if 0 &lt;= nx &lt; COLUMNS and 0 &lt;= ny &lt; ROWS and (nx, ny) not in blocked:
+            yield nx, ny</code></pre>
+      <p>For example, after the closure, a search from <code>(7, 5)</code> rejects <code>(8, 5)</code> because the aisle is closed and <code>(7, 4)</code> and <code>(7, 6)</code> because they contain shelves. Only <code>(6, 5)</code> passes this filter.</p>
+      <h3>Keep the best route to each cell</h3>
+      <p>Each move costs one. The planner skips a legal neighbor if the new route is as long as or longer than the best route already recorded for that cell. If the cell is new or the route is shorter, the planner records its cost and predecessor, then adds it to the queue.</p>
+      <pre tabindex="0" aria-label="Python code for keeping shorter routes"><code>for candidate in neighbors(cell, blocked):
+    cost = distance + 1
+    if cost &gt;= distances.get(candidate, float(&quot;inf&quot;)):
+        continue
+    distances[candidate] = cost
+    parents[candidate] = cell
+    heappush(queue, (cost + estimate(candidate), next(order), cost, candidate))</code></pre>
+      <p>The queue orders the remaining candidates by cost so far plus Manhattan distance to the goal. Once the goal is reached, the planner follows the saved predecessors back to the start to reconstruct the route.</p>
+    </section>
   </main>
   <footer class="site-footer wrap"><span>ENGR 1050 · Fall 2026</span><a href="demo.html">Watch the run <span aria-hidden="true">→</span></a></footer>
 </body>
