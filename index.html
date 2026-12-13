@@ -1,26 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Team Hover</title>
+  <meta name="description" content="A Python simulation of a warehouse robot that reroutes around a blocked aisle.">
+  <title>Aisle Route · Overview</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<p><a href="index.html">Overview</a> | <a href="components.html">Components</a> | <a href="demo.html">Final demo</a></p>
-
-<h1>Team Hover</h1>
-
-<p>We put a small fan on the end of a pivoting arm and programmed a Raspberry Pi Pico to hold the arm at an angle we choose.</p>
-
-<ul>
-  <li><b>Goal:</b> make the arm lift itself to 45 degrees and hover there.</li>
-  <li><b>What we achieved:</b> the arm lifts itself and hovers a few degrees below 45 degrees.</li>
-</ul>
-
-<!-- To add a photo, upload it to the media folder and put its name in src. -->
-<img src="media/rig.jpg" alt="The end of the arm, with a small motor and a red propeller." width="470">
-
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="index.html">Aisle Route</a>
+      <nav aria-label="Project pages">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="components.html">Components</a>
+        <a href="demo.html">Final demo</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="course">ENGR 1050 · Final project</p>
+        <h1>When the aisle closes</h1>
+        <p class="lede">A warehouse robot is on its way to a loading bay when its route is blocked. A Python simulation finds a detour from the robot’s current position.</p>
+        <a class="button" href="demo.html">Watch the final demo <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="hero-visual">
+        <img src="media/completed-run.png" width="1493" height="1029" alt="A grid of warehouse shelves with the robot's completed path looping above the blocked center aisle.">
+        <figcaption>Simulated delivery route after a closure in the center aisle.</figcaption>
+      </figure>
+    </div>
+    <section class="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">Project summary</h2>
+      <ul>
+        <li><strong>Goal.</strong> Find the shortest route through a warehouse grid and compute a new route if a cell ahead closes mid-delivery.</li>
+        <li><strong>What was achieved.</strong> The simulated robot detected a scripted closure after five moves, avoided the blocked cell, and reached the loading bay in 25 moves. A* and Dijkstra agreed on the shortest detour length from the detection point.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><span>ENGR 1050 · Fall 2026</span><a href="components.html">See how it works <span aria-hidden="true">→</span></a></footer>
 </body>
 </html>

@@ -1,22 +1,47 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Team Hover: Final demo</title>
+  <meta name="description" content="Watch a simulated warehouse robot take a new route after its aisle closes.">
+  <title>Aisle Route · Final demo</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<p><a href="index.html">Overview</a> | <a href="components.html">Components</a> | <a href="demo.html">Final demo</a></p>
-
-<h1>Final demo</h1>
-
-<p>When the program starts, the Pico reads the arm's angle about 20 times a second and sets the fan's power in proportion to how far the arm is from 45 degrees. Success looks like the arm rising on its own and staying near 45 degrees with nobody touching it.</p>
-
-<!-- To add a video, upload the .mp4 to the media folder and put its name in src.
-     Or upload it to YouTube as Unlisted, click Share, then Embed, and paste that code here instead. -->
-<video src="media/final-demo.mp4" controls width="560"></video>
-
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="index.html">Aisle Route</a>
+      <nav aria-label="Project pages">
+        <a href="index.html">Overview</a>
+        <a href="components.html">Components</a>
+        <a href="demo.html" aria-current="page">Final demo</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="page-intro">
+      <p class="course">Aisle Route</p>
+      <h1>Final demo</h1>
+      <p class="lede">The robot should leave dispatch, adjust its route when the center aisle closes, and reach the loading bay without crossing a blocked cell.</p>
+    </div>
+    <figure class="demo-video">
+      <video controls playsinline preload="metadata" width="1030" height="710" poster="media/completed-run.png" aria-label="Warehouse robot rerouting simulation">
+        <source src="media/delivery.mp4" type="video/mp4">
+        <a href="media/delivery.mp4">Download the demo video</a>
+      </video>
+      <figcaption>Python simulation replay. The yellow dot is the robot, the red × marks the closure, and the red diamond is the loading bay. The video has no audio.</figcaption>
+    </figure>
+    <section class="demo-results" aria-labelledby="results-title">
+      <h2 id="results-title">Run results</h2>
+      <dl class="metrics">
+        <div><dt>Planned with aisle open</dt><dd>15 <span>moves</span></dd></div>
+        <div><dt>Detour after detection</dt><dd>20 <span>moves</span></dd></div>
+        <div><dt>Completed trip</dt><dd>25 <span>moves</span></dd></div>
+      </dl>
+      <p>At move 5, the closure appears at (8, 5). The robot turns into a side aisle, crosses the warehouse beyond the end of the shelves, then returns to the center aisle and reaches the loading bay at move 25.</p>
+      <p>The Python program verifies that every move uses an adjacent open cell and that the detour matches Dijkstra’s shortest-path length. The simulation uses one fixed layout and one scripted closure, with perfect knowledge of the grid once the closure is revealed.</p>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><span>ENGR 1050 · Fall 2026</span><a href="code/warehouse.py" download>Download the Python source <span aria-hidden="true">↓</span></a></footer>
 </body>
 </html>

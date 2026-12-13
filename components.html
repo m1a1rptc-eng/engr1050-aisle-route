@@ -1,29 +1,64 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Team Hover: Components</title>
+  <meta name="description" content="The occupancy grid, A* planner, and replanning loop behind Aisle Route.">
+  <title>Aisle Route · Components</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<p><a href="index.html">Overview</a> | <a href="components.html">Components</a> | <a href="demo.html">Final demo</a></p>
-
-<h1>Components</h1>
-
-<h2>Potentiometer angle sensor</h2>
-
-<p>A potentiometer at the pivot measures the arm's angle. The Pico reads it on pin GP26 as a number from 0 to 65535. We recorded the reading with the arm at 0 and at 90 degrees, and convert between the two. To test it, we held the arm at -60, 0, and 60 degrees and checked the angle printed in Thonny.</p>
-
-<img src="media/pot-mount.jpg" alt="The stand clamped under a lab bench with the arm hanging free." width="300">
-<img src="media/pot-wire-signal.jpg" alt="A jumper from the potentiometer's center pin to GP26." width="300">
-
-<h2>Transistor switch</h2>
-
-<p>The motor needs more current than a Pico pin can supply, so a transistor switches it on and off for the Pico. We tested the transistor on an LED first: the LED blinks once a second, driven only through the transistor.</p>
-
-<img src="media/transistor-step3-led.jpg" alt="The transistor test circuit, with the LED between the emitter and the negative rail." width="400">
-
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="index.html">Aisle Route</a>
+      <nav aria-label="Project pages">
+        <a href="index.html">Overview</a>
+        <a href="components.html" aria-current="page">Components</a>
+        <a href="demo.html">Final demo</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="page-intro">
+      <p class="course">Aisle Route</p>
+      <h1>Components</h1>
+      <p class="lede">A grid defines where the robot can move. A* plans the route. The simulation updates the grid when a closure appears.</p>
+      <a href="code/warehouse.py" download>Download the Python source <span aria-hidden="true">↓</span></a>
+    </div>
+    <article class="component">
+      <div>
+        <h2>Warehouse occupancy grid</h2>
+        <p>A 16 × 11 grid stores shelves as blocked cells. The robot can move north, south, east, or west at a cost of one per move. The neighbor function filters out shelf cells and coordinates beyond the map.</p>
+        <p>The open center row connects the dispatch point at (0, 5) to the loading bay at (15, 5).</p>
+      </div>
+      <figure>
+        <img src="media/warehouse-grid.png" width="1493" height="1029" alt="Warehouse grid with dark shelf cells and a clear horizontal aisle between the blue dispatch point and red loading bay.">
+        <figcaption>Dark squares are shelves. The blue circle marks dispatch and the red diamond marks the loading bay.</figcaption>
+      </figure>
+    </article>
+    <article class="component">
+      <div>
+        <h2>A* route planner</h2>
+        <p>A* prioritizes cells by the distance already traveled plus their Manhattan distance to the destination. Since each legal move advances at most one grid cell, the estimate never exceeds the remaining distance.</p>
+        <p>With the center aisle open, A* finds the straight 15-move path across row 5.</p>
+      </div>
+      <figure>
+        <img src="media/initial-route.png" width="1493" height="1029" loading="lazy" alt="A green line goes directly across the warehouse grid from dispatch to the loading bay along row 5.">
+        <figcaption>The green route crosses the open aisle. Pale green cells were expanded by A*.</figcaption>
+      </figure>
+    </article>
+    <article class="component">
+      <div>
+        <h2>Closure and replanning</h2>
+        <p>The simulation inserts a closure at (8, 5) after the fifth move. From its current position at (5, 5), the robot runs A* again against the updated grid and follows the detour.</p>
+        <p>For this detour, both A* and Dijkstra find a path of 20 moves. A* expands 99 cells and Dijkstra expands 127.</p>
+      </div>
+      <figure>
+        <img src="media/detour.png" width="1493" height="1029" loading="lazy" alt="The robot is at column 5 of the center aisle and takes a green detour around the red closure at column 8.">
+        <figcaption>The dashed blue line is the distance already traveled. The yellow marker shows where replanning starts.</figcaption>
+      </figure>
+    </article>
+  </main>
+  <footer class="site-footer wrap"><span>ENGR 1050 · Fall 2026</span><a href="demo.html">Watch the run <span aria-hidden="true">→</span></a></footer>
 </body>
 </html>
