@@ -6,12 +6,11 @@
   --accent: #006b59;
   --line: #d5d7c8;
   --pane: #eeefe4;
-  --serif: Georgia, "Times New Roman", serif;
-  --sans: system-ui, -apple-system, sans-serif;
+  --site-font: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Segoe UI", system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; color: var(--ink); background: var(--page); font: 1rem/1.65 var(--sans); }
+body { margin: 0; color: var(--ink); background: var(--page); font: 1rem/1.65 var(--site-font); }
 .wrap { width: min(calc(100% - 3rem), 72rem); margin-inline: auto; }
 a { color: var(--accent); text-underline-offset: 0.2em; }
 a:hover { text-decoration-thickness: 0.14em; }
@@ -19,13 +18,13 @@ a:focus-visible, video:focus-visible { outline: 3px solid var(--accent); outline
 .site-header { border-bottom: 1px solid var(--line); }
 .header-inner, .site-footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .header-inner { min-height: 4.75rem; }
-.wordmark { font: bold 1.55rem/1 var(--serif); color: var(--ink); text-decoration: none; white-space: nowrap; }
+.wordmark { font: bold 1.55rem/1 var(--site-font); color: var(--ink); text-decoration: none; white-space: nowrap; }
 nav { display: flex; gap: clamp(0.7rem, 3vw, 2rem); flex-wrap: wrap; }
 nav a { color: var(--muted); text-decoration: none; font-size: 0.875rem; }
 nav a[aria-current], nav a:hover { color: var(--ink); text-decoration: underline; }
 nav a[aria-current] { font-weight: 700; }
 
-h1, h2 { font-family: var(--serif); font-weight: normal; line-height: 1.05; margin: 0; }
+h1, h2 { font-family: var(--site-font); font-weight: normal; line-height: 1.05; margin: 0; }
 h1 { font-size: clamp(3rem, 7vw, 6rem); letter-spacing: -0.05em; }
 h2 { font-size: clamp(1.85rem, 4vw, 2.65rem); letter-spacing: -0.025em; }
 p { margin: 1rem 0; }
@@ -49,8 +48,8 @@ figcaption { font-size: 0.83rem; margin-top: 0.55rem; color: var(--muted); }
 .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; padding: 1px; background: var(--line); margin: 1.3rem 0; }
 .metrics div { padding: 0.8rem 1rem; background: var(--pane); }
 .metrics dt { font-size: 0.85rem; color: var(--muted); }
-.metrics dd { font: 2.4rem/1.25 var(--serif); margin: 0.25rem 0 0; }
-.metrics dd span { font: 0.8rem var(--sans); }
+.metrics dd { font: 2.4rem/1.25 var(--site-font); margin: 0.25rem 0 0; }
+.metrics dd span { font: 0.8rem var(--site-font); }
 .site-footer { border-top: 1px solid var(--line); padding-block: 1.25rem 2rem; color: var(--muted); font-size: 0.85rem; }
 
 @media (max-width: 42rem) {
